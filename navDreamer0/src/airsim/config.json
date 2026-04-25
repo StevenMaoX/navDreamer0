@@ -1,0 +1,188 @@
+{
+    "API_TYPE": "openai",
+    "OPENAI_API_KEY": "sk-zk22ccf9e585458b2c5a528cbaec1f15cfb69b7cb46c4bba",
+    "OPENAI_BASE_URL": "https://api.zhizengzeng.com/v1",
+    "OPENAI_MODEL": "gpt-5.4",
+    "vision": {
+        "enabled": true,
+        "api_key": "sk-zk22ccf9e585458b2c5a528cbaec1f15cfb69b7cb46c4bba",
+        "base_url": "https://api.zhizengzeng.com/v1",
+        "model": "gpt-5.4"
+    },
+    "planner": {
+        "lidar_sensors": ["LidarSensor1"],
+        "safety_distance": 0.8,
+        "goal_tolerance": 0.8,
+        "target_standoff_distance": 2.5
+    },
+    "navdreamer": {
+        "enabled": true,
+        "num_samples": 2,
+        "candidate_waypoints": 6,
+        "use_vlm_judge": true,
+        "search_360": true,
+        "video_sample_frames": 8,
+        "video_oversample_factor": 1.0,
+        "log_video_prompt": true,
+        "video_prompt_template": "Generate a realistic future navigation video conditioned on the given starting image.\n\nPrimary instruction:\n{instruction}\n\nViewpoint constraints:\n- The video must remain strictly egocentric from a forward-facing camera mounted on a flying drone.\n- Do not show the drone itself at any time: no propellers, no landing gear, no drone body, no shadow, no reflection, and no external or third-person view.\n- Maintain a stable onboard drone camera perspective throughout the video.\n\nFlight motion constraints:\n- Execute the navigation as an ordered navigation task and follow the instruction exactly.\n- Use smooth and physically plausible drone flight dynamics.\n- Maintain stable forward motion with controlled velocity and minimal rotation.\n- Avoid sudden acceleration, abrupt turns, or unrealistic movements.\n- Gradually approach the target while maintaining a steady flight trajectory.\n- Stop at a safe and precise distance directly in front of the intended target.\n\nScene consistency constraints:\n- Keep the video scene consistent from start to finish.\n- Preserve the layout, object identities, and geometry of the input scene.\n- Do not hallucinate new objects.\n- Do not swap object identities.\n- Do not change the state of doors, elevators, or movable structures unless explicitly instructed.\n- No impossible camera jumps, no sudden zooms, no abrupt tilts, and no environment collapse.\n\nTarget disambiguation:\n- If multiple similar objects exist, follow the spatial description in the instruction exactly.\n- Never switch to a different target, doorway, elevator, or destination.",
+        "video_negative_prompt": "",
+        "video_prompt_mode": "refined",
+        "video_prompt_refiner": {
+            "enabled": true,
+            "api_key": "",
+            "base_url": "https://api.zhizengzeng.com/v1",
+            "model": "gpt-5.4",
+            "max_tokens": 420,
+            "temperature": 0.2,
+            "timeout_sec": 45.0,
+            "log_response": false,
+            "system_prompt": "You are an expert prompt engineer for first-person drone navigation video generation. Given one start frame and a user instruction, produce one concise, high-quality prompt that preserves scene geometry and navigation intent while maximizing motion realism. Output only the final prompt text."
+        },
+        "video_quality_filter": {
+            "enabled": true,
+            "min_frames": 12,
+            "max_eval_frames": 48,
+            "min_motion_mean": 1.2,
+            "max_motion_cv": 1.8,
+            "max_jump_ratio": 6.0,
+            "min_quality_score": 0.15
+        },
+        "video_judge": {
+            "enabled": true,
+            "select_top_k": 1,
+            "require_pass": true,
+            "video_fps": 2,
+            "transport": "dashscope_local_file",
+            "video_url_template": "",
+            "allow_file_url": false,
+            "dashscope_api_key": "",
+            "model_override": "qwen3.6-plus",
+            "max_tokens": 1200,
+            "temperature": 0.0,
+            "log_prompt": false,
+            "weights": {
+                "task_performance": 1.4,
+                "action_safety": 0.8,
+                "scene_consistency": 0.8
+            }
+        },
+        "waypoint_timeout_sec": 45.0,
+        "waypoint_reach_tolerance": 1.0,
+        "min_scale": 0.4,
+        "max_scale": 40.0,
+        "moge2_use_video_frame": true,
+        "max_velocity_bounds": [0.8, 5.0],
+        "max_acceleration_bounds": [0.5, 6.0],
+        "video_sampling": {
+            "enabled": true,
+            "provider": "dashscope_image2video",
+            "base_url": "https://dashscope.aliyuncs.com",
+            "endpoint": "/api/v1/services/aigc/video-generation/video-synthesis",
+            "model": "wan2.2-i2v-plus",
+            "api_key": "sk-e1f72659a0df4b45aa1e4789cac744e4",
+            "timeout_sec": 180.0,
+            "output_dir": "generated_videos",
+            "mock_video_paths": [],
+            "task_status_url_template": "https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}",
+            "poll_interval_sec": 3.0,
+            "poll_timeout_sec": 300.0,
+            "use_data_uri": true,
+            "input_image_field": "img_url",
+            "input_prompt_field": "prompt",
+            "image_url": "",
+            "audio_url": "",
+            "attach_prompt_to_input": true,
+            "parameters": {},
+            "oss_upload": {
+                "enabled": false,
+                "force_upload": false,
+                "upload_when_has_source_url": false,
+                "endpoint": "oss-cn-hangzhou.aliyuncs.com",
+                "bucket": "REPLACE_WITH_YOUR_OSS_BUCKET",
+                "access_key_id": "REPLACE_WITH_YOUR_OSS_ACCESS_KEY_ID",
+                "access_key_secret": "REPLACE_WITH_YOUR_OSS_ACCESS_KEY_SECRET",
+                "security_token": "",
+                "object_prefix": "navdreamer/videos",
+                "public_base_url": "",
+                "signed_url_expire_seconds": 3600,
+                "overwrite": false
+            }
+        },
+        "frame_sampling": {
+            "num_frames": 8,
+            "save_debug_frames": false,
+            "debug_dir": "sampled_frames"
+        },
+        "pi3": {
+            "enabled": true,
+            "endpoint": "https://absentee-pushiness-dolly.ngrok-free.dev/decode",
+            "api_key": "",
+            "timeout_sec": 60.0,
+            "default_waypoints": 6,
+            "default_max_velocity": 2.2,
+            "default_max_acceleration": 2.5,
+            "remote_accept_raw_pose": true,
+            "pose_stride": 1,
+            "pose_min_translation": 0.02,
+            "normalize_pose_waypoints": false,
+            "max_waypoints_from_pose": 8,
+            "force_waypoint_count": 6,
+            "ngrok_skip_browser_warning": true
+        },
+        "moge2": {
+            "enabled": true,
+            "endpoint": "https://elusive-unsubtle-casket.ngrok-free.dev/scale",
+            "api_key": "",
+            "timeout_sec": 30.0,
+            "send_image_b64": true,
+            "send_desired_distance": true,
+            "send_instruction": true,
+            "default_remote_confidence": 0.7,
+            "min_remote_confidence": 0.0,
+            "ngrok_skip_browser_warning": true
+        },
+        "remote_server": {
+            "enabled": true,
+            "endpoint": "http://YOUR_SERVER_IP:8020/plan",
+            "api_key": "",
+            "timeout_sec": 900.0,
+            "disable_fallback": true,
+            "execution_mode": "ego_planner",
+            "fallback_scale": 1.0,
+            "scale_multiplier": 1.0,
+            "direct_move_velocity": 1.5,
+            "ngrok_skip_browser_warning": false
+        },
+        "server": {
+            "auth_token": "",
+            "fallback_scale": 1.0,
+            "scale_multiplier": 1.0,
+            "default_desired_distance_m": null,
+            "local_pi3": {
+                "enabled": true,
+                "repo_path": "../../../pi3/Pi3-main",
+                "api_key": "",
+                "save_cloud": true
+            },
+            "local_moge2": {
+                "enabled": true,
+                "repo_path": "../../../moge2/MoGe-main",
+                "api_key": ""
+            }
+        },
+        "precomputed_raw_json": {
+            "enabled": false,
+            "path": "E:\\finalwork\\navDreamer0\\generated_videos\\eval_outputs\\dream_4138786_0_ratio_scale_pi3_moge2_raw.json",
+            "use_moge2_scale": true,
+            "fallback_scale": 1.0,
+            "scale_multiplier": 16.8,
+            "reach_tolerance": 0.15,
+            "planner_goal_tolerance": 0.15,
+            "execution_mode": "direct_move",
+            "direct_move_velocity": 1.5,
+            "direct_move_timeout_sec": 45.0,
+            "direct_move_poll_interval_sec": 0.2,
+            "disable_fallback": true
+        }
+    }
+}
